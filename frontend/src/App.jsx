@@ -131,6 +131,7 @@ function fundoDoBotao(anime){
     <div>
       <div className='topo'>
     <h1>Videoteca</h1>
+    <div className='direita'>
     <button onClick={() => setTema(tema === 'claro' ? 'escuro' : 'claro')}>Tema</button>
     {token === null ? (
     <form onSubmit={fazerLogin} className='formulario'>
@@ -143,6 +144,7 @@ function fundoDoBotao(anime){
         <button onClick={sair}>Sair</button>
       </div>
     )}
+    </div>
     </div>
     <form onSubmit={adicionarVideo} className='formulario'>
       <input name='titulo' placeholder="Título" />
