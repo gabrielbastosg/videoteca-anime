@@ -14,7 +14,7 @@ Fiz isso pois no YouTube, mesmo podendo guardar eles com like ou em biblioteca, 
 - **Só aceita link do YouTube**: um validator no model barra o resto, tanto pela API quanto pelo admin.
 - **Tudo pelo React, sem recarregar a página**: adicionar vídeo, criar anime e editar o tipo e o anime de um vídeo.
 - **Cor por anime**: cada anime tem uma ou duas cores (degradê), usadas no botão do filtro e na borda do cartão.
-- **Filtro por anime** com botões, e os vídeos separados em seções por tipo (Música, Opening, Explained, Edit, Humor).
+- **Filtro por anime** com botões, e os vídeos separados em seções por tipo (Música, Opening, Explained, Edit, Humor, Momentos épicos).
 - **Tema claro e escuro**, que fica salvo no navegador.
 - **Testes** do id do vídeo, do validator de link e do isolamento entre usuários (um não vê os vídeos do outro).
 - **Grade que se ajusta** ao PC e ao celular.
