@@ -56,8 +56,11 @@ input, select, button {
   font-size: 14px;
 }
 
-button {
+button {  
   cursor: pointer;
+  background: var(--accent);
+  color: var(--card);
+  border: none;
 }
 
 .filtros {
@@ -85,11 +88,16 @@ h2{
   text-shadow: 0 0 5px black, 0 0 5px black;
 }
 
+.filtros button:first-child {
+  color:var(--card);
+  text-shadow: none;
+}
 
 .topo {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 0 16px;
 }
 
 .direita {
