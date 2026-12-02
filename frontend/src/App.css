@@ -105,3 +105,7 @@ h2{
   align-items: center;
   gap: 24px;
 }
+
+.direita .formulario {
+  margin-top: 0;
+}
