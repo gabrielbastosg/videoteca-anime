@@ -26,7 +26,10 @@ SECRET_KEY = config('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', default=False, cast=bool)
 
-ALLOWED_HOSTS = []
+MEU_IP = config('MEU_IP', default='')
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+if MEU_IP:
+    ALLOWED_HOSTS.append(MEU_IP)
 
 
 # Application definition
@@ -128,6 +131,8 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 CORS_ALLOWED_ORIGINS = ['http://localhost:5173']
+if MEU_IP:
+    CORS_ALLOWED_ORIGINS.append(f'http://{MEU_IP}:5173')
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [

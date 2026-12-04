@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 
 import './App.css'
+const API = `http://${window.location.hostname}:8000/api`
 
 function App() {
 const[videos, setVideos] = useState([])
@@ -20,14 +21,14 @@ useEffect(() => {
 useEffect(() => {
   if (!token) return
   const comPulseira = { headers: { Authorization: `Token ${token}` } }
-  fetch('http://127.0.0.1:8000/api/videos/', comPulseira).then(r => {
+  fetch(`${API}/videos/`, comPulseira).then(r => {
     if (r.ok) {
       r.json().then(setVideos)
     } else {
       sair()
     }
   })
-  fetch('http://127.0.0.1:8000/api/animes/', comPulseira).then(r => {
+  fetch(`${API}/animes/`, comPulseira).then(r => {
     if (r.ok) {
       r.json().then(setAnimes)
     } else{
@@ -41,7 +42,7 @@ useEffect(() => {
 function adicionarVideo(e) {
   e.preventDefault()
   const dados = Object.fromEntries(new FormData(e.target))
-  fetch('http://127.0.0.1:8000/api/videos/', {
+  fetch(`${API}/videos/`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json',  Authorization: `Token ${token}` },
     body: JSON.stringify(dados),
@@ -56,7 +57,7 @@ function adicionarVideo(e) {
 function salvarEdicao(e, id) {
   e.preventDefault()
   const dados = Object.fromEntries(new FormData(e.target))
-  fetch(`http://127.0.0.1:8000/api/videos/${id}/`, {
+  fetch(`${API}/videos/${id}/`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json',  Authorization: `Token ${token}` },
     body: JSON.stringify(dados),
@@ -78,7 +79,7 @@ function adicionarAnime(e) {
   if (!dados.duasCores){
     dados.cor2 = ''
   }
-  fetch('http://127.0.0.1:8000/api/animes/', {
+  fetch(`${API}/animes/`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Token ${token}` },
     body: JSON.stringify(dados),
@@ -94,7 +95,7 @@ function adicionarAnime(e) {
 function fazerLogin(e) {
   e.preventDefault()
   const dados = Object.fromEntries(new FormData(e.target))
-  fetch('http://127.0.0.1:8000/api/login/', {
+  fetch(`${API}/login/`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', },
     body: JSON.stringify(dados),
