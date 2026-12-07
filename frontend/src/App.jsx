@@ -111,6 +111,23 @@ function fazerLogin(e) {
     }
   })
 }
+
+function criarConta(e) {
+  e.preventDefault()
+  const dados = Object.fromEntries(new FormData(e.target))
+  fetch(`${API}/cadastro/`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(dados),
+  }).then(r => {
+    if (r.ok) {
+      fazerLogin(e)
+    } else {
+      r.json().then(erro => alert(erro.password || erro.username))
+    }
+  })
+}
+
 function sair() {
   setToken(null)
   localStorage.removeItem('token')
@@ -136,7 +153,7 @@ function fundoDoBotao(anime){
     <div className='direita'>
     <button onClick={() => setTema(tema === 'claro' ? 'escuro' : 'claro')}>Tema</button>
     {token === null ? (
-    <form onSubmit={fazerLogin} className='formulario'>
+    <form onSubmit={modo === 'login' ? fazerLogin : criarConta} className='formulario'>
       <input name='username' placeholder='Usuário' />
       <input name='password' type='password' placeholder='Senha' />
       <button>{modo === 'login' ? 'Entrar' : 'Cadastrar'}</button>
