@@ -11,6 +11,7 @@ const[videoTocando,setVideoTocando] = useState(null)
 const[videoEditando, setVideoEditando] = useState(null)
 const[token, setToken] = useState(localStorage.getItem('token'))
 const[tema, setTema] = useState(localStorage.getItem('tema') || 'claro')
+const[modo, setModo] = useState('login')
 
 useEffect(() => {
   document.documentElement.className = tema
@@ -138,7 +139,10 @@ function fundoDoBotao(anime){
     <form onSubmit={fazerLogin} className='formulario'>
       <input name='username' placeholder='Usuário' />
       <input name='password' type='password' placeholder='Senha' />
-      <button>Entrar</button>
+      <button>{modo === 'login' ? 'Entrar' : 'Cadastrar'}</button>
+      <button type='button' onClick={() => setModo(modo === 'login' ? 'cadastro' : 'login')}>
+        {modo === 'login' ? 'Criar conta' : 'Já tenho conta'}
+      </button>
     </form>
     ) : (
         <div>
