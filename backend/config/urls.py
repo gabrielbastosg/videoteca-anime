@@ -17,7 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from videos.views import VideoViewSet,AnimeViewSet
+from videos.views import VideoViewSet,AnimeViewSet,CadastroView
 from rest_framework.authtoken.views import obtain_auth_token
 from django.views.generic import RedirectView
 
@@ -29,5 +29,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include(router.urls)), 
     path('api/login/', obtain_auth_token),
+    path('api/cadastro/', CadastroView.as_view()),
     path('', RedirectView.as_view(url='/admin/'))
 ]
