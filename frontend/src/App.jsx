@@ -133,6 +133,7 @@ function sair() {
   localStorage.removeItem('token')
   setVideos([])
   setAnimes([])
+  setModo('login')
 }
 
 const videosMostrados = animeEscolhido === null ? videos : videos.filter(video => video.anime === animeEscolhido) 
