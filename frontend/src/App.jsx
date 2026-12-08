@@ -12,6 +12,7 @@ const[videoEditando, setVideoEditando] = useState(null)
 const[token, setToken] = useState(localStorage.getItem('token'))
 const[tema, setTema] = useState(localStorage.getItem('tema') || 'claro')
 const[modo, setModo] = useState('login')
+const [busca, setBusca] = useState('')
 
 useEffect(() => {
   document.documentElement.className = tema
@@ -136,7 +137,8 @@ function sair() {
   setModo('login')
 }
 
-const videosMostrados = animeEscolhido === null ? videos : videos.filter(video => video.anime === animeEscolhido) 
+const videosDoAnime = animeEscolhido === null ? videos : videos.filter(video => video.anime === animeEscolhido) 
+const videosMostrados = videosDoAnime.filter(video => video.titulo.toLowerCase().includes(busca.toLowerCase()))
 const tipos = ['Música','Opening','Explained','Edit','Humor', 'Momentos épicos']
 const tiposComVideo = tipos.filter(tipo => videosMostrados.some(video => video.tipo_display === tipo))
 function fundoDoBotao(anime){
@@ -203,7 +205,11 @@ function fundoDoBotao(anime){
                   </button>
                 ))}
         </div>
-      
+      <input
+        placeholder='Buscar por título'
+        value={busca}
+        onChange={e => setBusca(e.target.value)}
+      />      
       {tiposComVideo.map(tipo => (
         <div key={tipo}>
           <h2>{tipo}</h2>
