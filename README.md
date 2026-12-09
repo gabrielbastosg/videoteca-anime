@@ -9,12 +9,14 @@ Fiz isso pois no YouTube, mesmo podendo guardar eles com like ou em biblioteca, 
 
 - **Login com token**: cada pessoa tem a própria videoteca. A API só mostra e só cria o que é de quem está logado, e não deixa salvar vídeo dentro do anime de outra pessoa.
 - **Login continua depois de recarregar** a página, e se o token for recusado a tela volta pro login em vez de quebrar.
-- **API REST** (Django REST Framework) com os vídeos em `/api/videos/`, os animes em `/api/animes/` e o login em `/api/login/`.
+- **Criar conta pela própria página**: depois de criar, já entra logado. A senha passa pelos validadores do Django, então senha curta, só de números ou muito comum (das listas de senhas vazadas) é recusada, com a mensagem em português.
+- **API REST** (Django REST Framework) com os vídeos em `/api/videos/`, os animes em `/api/animes/`, o login em `/api/login/` e o cadastro em `/api/cadastro/`.
 - **Thumbnail em cada cartão**, e o player do YouTube só carrega quando você clica. O Django tira o id do vídeo de qualquer formato de link (`watch?v=`, `youtu.be`, `shorts`, com `&t=` no fim).
 - **Só aceita link do YouTube**: um validator no model barra o resto, tanto pela API quanto pelo admin.
 - **Tudo pelo React, sem recarregar a página**: adicionar vídeo, criar anime e editar o tipo e o anime de um vídeo.
 - **Cor por anime**: cada anime tem uma ou duas cores (degradê), usadas no botão do filtro e na borda do cartão.
 - **Filtro por anime** com botões, e os vídeos separados em seções por tipo (Música, Opening, Explained, Edit, Humor, Momentos épicos).
+- **Busca por título** que funciona junto com o filtro de anime, sem diferenciar maiúscula de minúscula. Quando nada é encontrado, aparece um aviso em vez da tela vazia.
 - **Tema claro e escuro**, que fica salvo no navegador.
 - **Testes** do id do vídeo, do validator de link e do isolamento entre usuários (um não vê os vídeos do outro).
 - **Grade que se ajusta** ao PC e ao celular.
@@ -51,4 +53,4 @@ npm install
 npm run dev
 ```
 
-Abre `http://localhost:5173/` e entra com o usuário criado no `createsuperuser`.
+Abre `http://localhost:5173/` e cria uma conta pelo botão **Criar conta**, ou entra com o usuário criado no `createsuperuser` (que também acessa o admin em `http://localhost:8000/admin/`).
