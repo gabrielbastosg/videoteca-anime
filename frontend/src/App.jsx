@@ -209,7 +209,8 @@ function fundoDoBotao(anime){
         placeholder='Buscar por título'
         value={busca}
         onChange={e => setBusca(e.target.value)}
-      />      
+      />  
+      {videosMostrados.length === 0 && <p>Nenhum Video Encontrado</p>}    
       {tiposComVideo.map(tipo => (
         <div key={tipo}>
           <h2>{tipo}</h2>
