@@ -75,6 +75,20 @@ function salvarEdicao(e, id) {
   })
 }
 
+function excluirVideo(id) {
+  if (!confirm('Tem certeza que quer excluir esse video?')) return
+  fetch(`${API}/videos/${id}/`,{
+    method: 'DELETE',
+    headers: { Authorization : `Token ${token}` },
+  }).then(r => {
+    if (r.ok) {
+      setVideos(videos.filter(video => video.id !== id))
+    } else {
+      alert('Nao deu para excluir o video.')
+    }
+  })
+}
+
 function adicionarAnime(e) {
   e.preventDefault()
   const dados = Object.fromEntries(new FormData(e.target))
@@ -255,6 +269,7 @@ function fundoDoBotao(anime){
         <p className="titulo"> {video.titulo} </p>
         <p className="detalhes"> {video.tipo_display} | {video.anime_nome} </p>
         <button onClick={() => setVideoEditando(video.id)}>Editar</button>
+        <button onClick={() => excluirVideo(video.id)}>Excluir</button>
         </>
           )}
         </div>
