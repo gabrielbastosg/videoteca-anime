@@ -220,7 +220,8 @@ function fundoDoBotao(anime){
                 ))}
         </div>
       <input
-        placeholder='Buscar por título'
+        className='busca'
+        placeholder='🔍 Buscar por título'
         value={busca}
         onChange={e => setBusca(e.target.value)}
       />  

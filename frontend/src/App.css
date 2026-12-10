@@ -120,3 +120,11 @@ h2{
 .perigo {
   background: #e5484d;
 }
+
+.busca {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 16px auto 0;
+  box-sizing: border-box;
+}
