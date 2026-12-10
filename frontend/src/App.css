@@ -109,3 +109,14 @@ h2{
 .direita .formulario {
   margin-top: 0;
 }
+
+.acoes {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.perigo {
+  background: #e5484d;
+}
