@@ -41,3 +41,21 @@ class IsolamentoTest(APITestCase):
 
         self.assertEqual(resposta.status_code, 200)
         self.assertEqual(resposta.json(), [])
+
+
+    def test_amigo_nao_cadastra_video_no_meu_anime(self):
+        eu = User.objects.create_user(username='eu')
+        amigo = User.objects.create_user(username='amigo')
+
+        bleach = Anime.objects.create(nome='Bleach', dono=eu)
+
+        self.client.force_authenticate(user=amigo)
+        resposta = self.client.post('/api/videos/', {
+            'titulo': 'Video intruso',
+            'tipo': 'Edit',
+            'anime': bleach.id,
+            'link': 'https://youtu.be/abc123',
+        })
+
+        self.assertEqual(resposta.status_code, 400)
+        self.assertEqual(Video.objects.count(), 0)
