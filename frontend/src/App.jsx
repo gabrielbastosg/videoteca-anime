@@ -153,7 +153,7 @@ function sair() {
 
 const videosDoAnime = animeEscolhido === null ? videos : videos.filter(video => video.anime === animeEscolhido) 
 const videosMostrados = videosDoAnime.filter(video => video.titulo.toLowerCase().includes(busca.toLowerCase()))
-const tipos = ['Música','Opening','Explained','Edit','Humor', 'Momentos épicos']
+const tipos = ['Música','Opening','Explicação','Edit','Humor', 'Momentos épicos']
 const tiposComVideo = tipos.filter(tipo => videosMostrados.some(video => video.tipo_display === tipo))
 function fundoDoBotao(anime){
   if (!anime) return 'transparent'
@@ -190,7 +190,7 @@ function fundoDoBotao(anime){
       <select name='tipo'>
         <option value="Edit">Edit</option>
         <option value="Musica">Música</option>
-        <option value="Explained">Explained</option>
+        <option value="Explained">Explicação</option>
         <option value="Humor">Humor</option>
         <option value="Opening">Opening</option>
         <option value="Momentosepicos">Momentos épicos</option>
@@ -252,7 +252,7 @@ function fundoDoBotao(anime){
             <select name='tipo' defaultValue={video.tipo}>
               <option value="Edit">Edit</option>
               <option value="Musica">Música</option>
-              <option value="Explained">Explained</option>
+              <option value="Explained">Explicação</option>
               <option value="Humor">Humor</option>
               <option value="Momentosepicos">Momentos épicos</option>
               <option value="Opening">Opening</option>
