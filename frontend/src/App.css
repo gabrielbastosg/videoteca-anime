@@ -128,3 +128,8 @@ h2{
   margin: 16px auto 0;
   box-sizing: border-box;
 }
+
+.vazio {
+  text-align: center;
+  margin-top: 24px;
+}

@@ -225,7 +225,7 @@ function fundoDoBotao(anime){
         value={busca}
         onChange={e => setBusca(e.target.value)}
       />  
-      {videosMostrados.length === 0 && <p>Nenhum Video Encontrado</p>}    
+      {videosMostrados.length === 0 && <p className='vazio'>Nenhum vídeo encontrado</p>}    
       {tiposComVideo.map(tipo => (
         <div key={tipo}>
           <h2>{tipo}</h2>
