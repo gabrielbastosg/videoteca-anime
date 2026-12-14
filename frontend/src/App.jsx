@@ -12,7 +12,8 @@ const[videoEditando, setVideoEditando] = useState(null)
 const[token, setToken] = useState(localStorage.getItem('token'))
 const[tema, setTema] = useState(localStorage.getItem('tema') || 'claro')
 const[modo, setModo] = useState('login')
-const [busca, setBusca] = useState('')
+const[busca, setBusca] = useState('')
+const[erro, setErro] = useState('')
 
 useEffect(() => {
   document.documentElement.className = tema
@@ -136,9 +137,10 @@ function criarConta(e) {
     body: JSON.stringify(dados),
   }).then(r => {
     if (r.ok) {
+      setErro('')
       fazerLogin(e)
     } else {
-      r.json().then(erro => alert(erro.password || erro.username))
+      r.json().then(resposta => setErro((resposta.password || resposta.username).join(' ')))
     }
   })
 }
@@ -177,9 +179,13 @@ function fundoDoBotao(anime){
       <input name='username' placeholder='Usuário' />
       <input name='password' type='password' placeholder='Senha' />
       <button>{modo === 'login' ? 'Entrar' : 'Cadastrar'}</button>
-      <button type='button' onClick={() => setModo(modo === 'login' ? 'cadastro' : 'login')}>
+      <button type='button' onClick={() => {
+        setModo(modo === 'login' ? 'cadastro' : 'login')
+        setErro('')
+      }}>
         {modo === 'login' ? 'Criar conta' : 'Já tenho conta'}
       </button>
+      {erro && <p className='erro'>{erro}</p>}
     </form>
     ) : (
         <div>
