@@ -118,12 +118,13 @@ function fazerLogin(e) {
     body: JSON.stringify(dados),
   }).then(r =>{
     if(r.ok){
+      setErro('')
       r.json().then(resposta => {
          setToken(resposta.token)
          localStorage.setItem('token',resposta.token)
     })
     } else{
-      alert('Usuario ou senha errado.')
+      setErro('Usuario ou senha errado.')
     }
   })
 }
