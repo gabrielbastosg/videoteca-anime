@@ -195,6 +195,10 @@ function fundoDoBotao(anime){
     )}
     </div>
     </div>
+    {token === null ? (
+      <p className='vazio'>Entre para ver videos</p>
+    ) : (
+      <>
     <form onSubmit={adicionarVideo} className='formulario'>
       <input name='titulo' placeholder="Título" />
       <select name='tipo'>
@@ -292,6 +296,8 @@ function fundoDoBotao(anime){
     </div>
         </div>
       ))}
+      </>
+    )}
     </div>
   )
 }
