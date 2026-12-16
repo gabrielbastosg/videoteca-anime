@@ -14,6 +14,7 @@ const[tema, setTema] = useState(localStorage.getItem('tema') || 'claro')
 const[modo, setModo] = useState('login')
 const[busca, setBusca] = useState('')
 const[erro, setErro] = useState('')
+const[erroVideo, setErroVideo] = useState('')
 
 useEffect(() => {
   document.documentElement.className = tema
@@ -51,9 +52,10 @@ function adicionarVideo(e) {
     body: JSON.stringify(dados),
   }).then(r =>{
     if(r.ok){
+      setErroVideo('')
       r.json().then(novo => setVideos([...videos, novo]))
     } else{
-      alert('Nao deu para salvar o video. Confere se o titulo e o link estao certos')
+      setErroVideo('Nao deu para salvar o video. Confere se o titulo e o link estao certos')
     }
   })
 }
@@ -216,6 +218,7 @@ function fundoDoBotao(anime){
       </select>
       <input name='link' placeholder="link do Youtube" />
       <button>Adicionar</button>
+      {erroVideo && <p className='erro'>{erroVideo}</p>}
     </form>
       <form onSubmit={adicionarAnime} className='formulario'>
         <input name='nome' placeholder='Nome do anime'></input>
