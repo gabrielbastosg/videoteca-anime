@@ -34,7 +34,8 @@ class IsolamentoTest(APITestCase):
         amigo = User.objects.create_user(username='amigo')
 
         bleach = Anime.objects.create(nome='Bleach', dono=eu)
-        Video.objects.create(titulo='Edit do Bleach', anime=bleach, link='https://youtu.be/abc123', dono=eu)
+        video = Video.objects.create(titulo='Edit do Bleach',link='https://youtu.be/abc123', dono=eu)
+        video.animes.add(bleach)
 
         self.client.force_authenticate(user=amigo)
         resposta = self.client.get('/api/videos/')
@@ -53,9 +54,22 @@ class IsolamentoTest(APITestCase):
         resposta = self.client.post('/api/videos/', {
             'titulo': 'Video intruso',
             'tipo': 'Edit',
-            'anime': bleach.id,
+            'animes': [bleach.id],
             'link': 'https://youtu.be/abc123',
         })
 
         self.assertEqual(resposta.status_code, 400)
         self.assertEqual(Video.objects.count(), 0)
+
+class CrossoverTest(TestCase):
+    def test_videos_em_dois_animes(self):
+        eu = User.objects.create_user(username='eu')
+
+        bleach = Anime.objects.create(nome='Bleach', dono= eu)
+        naruto = Anime.objects.create(nome='Naruto', dono= eu)
+
+        video = Video.objects.create(titulo='Crossover', link='https://youtu.be/abc123', dono=eu)
+
+        video.animes.add(bleach, naruto)
+
+        self.assertEqual(video.animes.count(), 2)

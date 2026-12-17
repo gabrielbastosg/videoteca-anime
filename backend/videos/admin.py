@@ -5,4 +5,4 @@ from .models import Anime, Video
 admin.site.register(Anime)
 @admin.register(Video)
 class VideoAdmin(admin.ModelAdmin):
-    list_display = ['titulo','tipo','anime']
+    list_display = ['titulo','tipo']
