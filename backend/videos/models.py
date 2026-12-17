@@ -29,6 +29,7 @@ class Video(models.Model):
     titulo = models.CharField(max_length=200)
     tipo = models.CharField(max_length=100,choices=[('Edit','Edit'), ('Explained', 'Explicação'), ('Musica', 'Música'), ('Humor', 'Humor'), ('Opening','Opening'), ('Momentosepicos', 'Momentos épicos')],default='Edit')
     anime = models.ForeignKey(Anime, on_delete=models.PROTECT, related_name='videos')
+    animes = models.ManyToManyField(Anime)
     link = models.URLField(validators=[validar_link_youtube])
     dono = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='videos')
 
