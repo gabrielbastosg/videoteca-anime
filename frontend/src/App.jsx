@@ -248,7 +248,7 @@ function fundoDoBotao(anime){
           <h2>{tipo}</h2>
     <div className="lista-videos">
     {videosMostrados.filter(video => video.tipo_display === tipo).map(video => {
-      const animeDoVideo = animes.find(anime => anime.id === video.anime)
+      const animeDoVideo = animes.find(anime => anime.id === video.animes[0])
       return (
       <div key={video.id} className="video-card" style={{ background: `linear-gradient(var(--card), var(--card)) padding-box, ${fundoDoBotao(animeDoVideo)} border-box` }}>
           {videoTocando === video.id ? (
