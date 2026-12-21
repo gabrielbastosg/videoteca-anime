@@ -285,7 +285,7 @@ function fundoDoBotao(anime){
           ) : (
             <>
         <p className="titulo"> {video.titulo} </p>
-        <p className="detalhes"> {video.tipo_display} | {video.anime_nome} </p>
+        <p className="detalhes"> {video.tipo_display} | {video.animes_nome.join(', ')} </p>
         <div className='acoes'>
           <button onClick={() => setVideoEditando(video.id)}>Editar</button>
             <button className='perigo' onClick={() => excluirVideo(video.id)}>Excluir</button>
