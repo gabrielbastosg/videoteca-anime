@@ -46,8 +46,8 @@ useEffect(() => {
 function adicionarVideo(e) {
   e.preventDefault()
   const formulario = new FormData(e.target)
-const dados = Object.fromEntries(formulario)
-dados.animes = formulario.getAll('animes').map(id => parseInt(id))
+  const dados = Object.fromEntries(formulario)
+  dados.animes = formulario.getAll('animes').map(id => parseInt(id))
   fetch(`${API}/videos/`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json',  Authorization: `Token ${token}` },
@@ -63,7 +63,9 @@ dados.animes = formulario.getAll('animes').map(id => parseInt(id))
 }
 function salvarEdicao(e, id) {
   e.preventDefault()
-  const dados = Object.fromEntries(new FormData(e.target))
+  const formulario = new FormData(e.target)
+  const dados = Object.fromEntries(formulario)
+  dados.animes = formulario.getAll('animes').map(id => parseInt(id))
   fetch(`${API}/videos/${id}/`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json',  Authorization: `Token ${token}` },
@@ -280,11 +282,14 @@ function fundoDoBotao(anime){
               <option value="Momentosepicos">Momentos épicos</option>
               <option value="Opening">Opening</option>
             </select>
-            <select name='anime' defaultValue={video.anime}>
-              {animes.map(anime => (
-                <option key={anime.id} value={anime.id}>{anime.nome}</option>
-              ))}
-            </select>
+            <details className='caixinhas'>
+            <summary>Animes</summary>
+            {animes.map(anime => (
+              <label key={anime.id}>
+                <input type="checkbox" name="animes" value={anime.id} defaultChecked={video.animes.includes(anime.id)} /> {anime.nome}
+              </label>
+            ))}
+          </details>
             <button> Salvar</button>
             <button type='button' onClick={ () => setVideoEditando(null)}>Cancelar</button>
           </form>
