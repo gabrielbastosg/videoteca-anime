@@ -45,6 +45,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: flex-start;
   gap: 8px;
   margin-top: 12px;
 }
@@ -139,4 +140,21 @@ h2{
   color: #e5484d;
   margin: 0;
   font-size: 14px;
+}
+
+.caixinhas {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.caixinhas summary {
+  cursor: pointer;
+}
+
+.caixinhas label {
+  display: block;
+  margin-top: 8px;
 }
