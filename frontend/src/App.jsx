@@ -156,7 +156,8 @@ function sair() {
   setModo('login')
 }
 
-const videosDoAnime = animeEscolhido === null ? videos : videos.filter(video => video.anime === animeEscolhido) 
+
+const videosDoAnime = animeEscolhido === null ? videos : videos.filter(video => video.animes.includes(animeEscolhido))
 const videosMostrados = videosDoAnime.filter(video =>
   video.titulo.toLowerCase().includes(busca.toLowerCase())
   || video.anime_nome.toLowerCase().includes(busca.toLowerCase())
